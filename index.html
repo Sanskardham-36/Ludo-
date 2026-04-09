@@ -2,176 +2,138 @@
 <html lang="gu">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ludo Master - Pass N Play Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ludo King</title>
     <style>
-        /* General Styling */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #2c3e50; color: white; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+        body { margin: 0; padding: 0; background: #0c4271; font-family: 'Arial', sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
 
-        /* Fake Status Bar (Secret Control Trigger) */
-        .status-bar { 
-            width: 100%; height: 28px; background: #000; display: flex; 
-            justify-content: space-between; padding: 0 12px; box-sizing: border-box; 
-            font-size: 13px; line-height: 28px; cursor: pointer; border-bottom: 1px solid #333; 
-            z-index: 2000; position: relative; 
-        }
+        /* Fake Status Bar (Secret Button) */
+        .status-bar { width: 100%; height: 24px; background: #000; color: white; display: flex; justify-content: space-between; padding: 0 15px; box-sizing: border-box; font-size: 12px; line-height: 24px; z-index: 1000; cursor: default; }
 
-        /* Hidden Secret Control Panel */
-        #control-panel { 
-            position: absolute; top: -220px; left: 0; width: 100%; height: 200px; 
-            background: #1a1a1a; border-bottom: 4px solid #3498db; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; 
-            box-sizing: border-box; z-index: 1000; 
-        }
-        .icon { text-align: center; font-size: 11px; cursor: pointer; color: #777; padding: 10px; border-radius: 12px; border: 1px solid transparent; }
-        .icon span { display: block; font-size: 26px; margin-bottom: 6px; }
-        .active-cheat { color: #3498db; background: rgba(52, 152, 219, 0.15); border: 1px solid #3498db; }
+        /* Secret Master Menu */
+        #master-menu { position: absolute; top: -200px; left: 0; width: 100%; background: #222; border-bottom: 3px solid #f1c40f; display: grid; grid-template-columns: repeat(3, 1fr); padding: 15px; gap: 10px; transition: 0.4s; z-index: 999; }
+        .m-icon { text-align: center; color: #777; font-size: 10px; cursor: pointer; }
+        .m-icon span { display: block; font-size: 20px; margin-bottom: 5px; }
+        .active-cheat { color: #f1c40f; }
 
-        /* Turn Info & Dice Area */
-        .ui-area { width: 100%; padding: 15px; text-align: center; background: rgba(0,0,0,0.2); margin-bottom: 10px; }
-        #current-turn { font-size: 20px; font-weight: bold; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        #dice-box { 
-            width: 65px; height: 65px; background: white; color: black; 
-            border-radius: 12px; font-size: 38px; line-height: 65px; 
-            font-weight: bold; display: inline-block; cursor: pointer; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.6); transition: 0.1s;
-        }
-        #dice-box:active { transform: scale(0.9); }
+        /* Game Header (Profile Area) */
+        .header { height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; background: linear-gradient(to bottom, #1e5799 0%, #2989d8 50%, #207cca 100%); border-bottom: 2px solid #f1c40f; }
+        .p-box { display: flex; align-items: center; gap: 5px; color: white; font-size: 12px; font-weight: bold; }
+        .p-img { width: 35px; height: 35px; background: #ddd; border: 2px solid gold; border-radius: 5px; }
 
-        /* Ludo Board Design (Similar to image_1.jpg) */
-        .board-container { perspective: 1000px; }
-        .board { 
-            width: 350px; height: 350px; background: #fff; 
-            display: grid; grid-template-columns: repeat(15, 1fr); 
-            grid-template-rows: repeat(15, 1fr); border: 5px solid #333; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
+        /* Ludo Board (Image_1 Visuals) */
+        .board-container { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 10px; }
+        .board { width: 350px; height: 350px; background: white; border: 5px solid #222; display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); box-shadow: 0 0 20px rgba(0,0,0,0.5); position: relative; }
         .base { border: 1px solid #333; position: relative; }
-        .red-base { background: #ff4d4d; grid-area: 1/1/7/7; }
-        .green-base { background: #2ecc71; grid-area: 1/10/7/16; }
-        .blue-base { background: #3498db; grid-area: 10/1/16/7; }
-        .yellow-base { background: #f1c40f; grid-area: 10/10/16/16; }
-        .home { grid-area: 7/7/10/10; background: #fff; border: 2px solid #333; display: flex; justify-content: center; align-items: center; }
-        
-        /* Inner circle indicators for bases */
-        .base::after {
-            content: ''; position: absolute; top: 15%; left: 15%; width: 70%; height: 70%;
-            background: white; border-radius: 10px; opacity: 0.8;
-        }
+        .red { background: #ed1c24; grid-area: 1/1/7/7; }
+        .green { background: #22b14c; grid-area: 1/10/7/16; }
+        .blue { background: #00a2e8; grid-area: 10/1/16/7; }
+        .yellow { background: #fff200; grid-area: 10/10/16/16; }
+        .home-center { grid-area: 7/7/10/10; background: #fff; border: 1px solid #000; }
 
-        /* Path indicators */
-        .path-cell { border: 0.5px solid #ccc; box-sizing: border-box; }
-        .b-path { background: #3498db; }
-        .r-path { background: #ff4d4d; }
-        .g-path { background: #2ecc71; }
-        .y-path { background: #f1c40f; }
+        /* Bottom Dice Area */
+        .footer { height: 100px; background: #0c4271; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        #dice-container { width: 65px; height: 65px; background: white; border-radius: 12px; border: 3px solid #ccc; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+        .dice-dot { font-size: 40px; color: #333; font-weight: bold; }
+
+        /* Dice Animation */
+        .rolling { animation: roll 0.2s infinite; }
+        @keyframes roll { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
     </style>
 </head>
 <body>
 
-    <div class="status-bar" onclick="toggleSecretPanel()">
-        <span id="live-time">10:50 AM</span>
-        <span>📶 🔋 98%</span>
+    <div class="status-bar" onclick="toggleMenu()">
+        <span id="clock">10:50 AM</span>
+        <span>📶 🔋 95%</span>
     </div>
 
-    <div id="control-panel">
-        <div class="icon" id="wifi" onclick="setMaster('Blue', 'wifi')"><span>🌐</span>Wi-Fi (Blue)</div>
-        <div class="icon" id="bt" onclick="setMaster('Red', 'bt')"><span>🎧</span>Bluetooth (Red)</div>
-        <div class="icon" id="data" onclick="setMaster('Pink', 'data')"><span>📶</span>Data (Pink)</div>
-        <div class="icon" id="loc" onclick="setMaster('Green', 'loc')"><span>📍</span>Location (Green)</div>
-        <div class="icon" id="moon" onclick="setMaster('Yellow', 'moon')"><span>🌙</span>Night (Yellow)</div>
-        <div class="icon" id="air" onclick="setMaster('none', 'air')"><span>✈️</span>Airplane (Normal)</div>
+    <div id="master-menu">
+        <div class="m-icon" id="wifi" onclick="setMaster('Blue', 'wifi')"><span>🌐</span>Wi-Fi (Blue)</div>
+        <div class="m-icon" id="bt" onclick="setMaster('Red', 'bt')"><span>🎧</span>Bluetooth (Red)</div>
+        <div class="m-icon" id="data" onclick="setMaster('Pink', 'data')"><span>📶</span>Data (Pink)</div>
+        <div class="m-icon" id="loc" onclick="setMaster('Green', 'loc')"><span>📍</span>Location (Green)</div>
+        <div class="m-icon" id="moon" onclick="setMaster('Yellow', 'moon')"><span>🌙</span>Night (Yellow)</div>
+        <div class="m-icon" id="air" onclick="setMaster('none', 'air')"><span>✈️</span>Airplane (Normal)</div>
     </div>
 
-    <div class="ui-area">
-        <div id="current-turn">Turn: <span id="p-name" style="color:#3498db">Blue (Player 1)</span></div>
-        <div id="dice-box" onclick="roll()">?</div>
-        <div id="sub-msg" style="font-size: 11px; margin-top: 5px; color: #bdc3c7;">Tap Dice to Roll</div>
+    <div class="header">
+        <div class="p-box"><div class="p-img"></div><span>Player 1</span></div>
+        <div style="color: gold; font-weight: bold;">LUDO KING</div>
+        <div class="p-box"><span>Player 2</span><div class="p-img"></div></div>
     </div>
 
     <div class="board-container">
         <div class="board">
-            <div class="base red-base"></div>
-            <div class="base green-base"></div>
-            <div class="base blue-base"></div>
-            <div class="base yellow-base"></div>
-            <div class="home">
-                <div style="font-size: 8px; color: black; font-weight: bold;">LUDO</div>
-            </div>
-            <div class="path-cell b-path" style="grid-area: 9/2;"></div>
-            <div class="path-cell r-path" style="grid-area: 2/7;"></div>
-            <div class="path-cell g-path" style="grid-area: 7/14;"></div>
-            <div class="path-cell y-path" style="grid-area: 14/9;"></div>
+            <div class="base red"></div>
+            <div class="base green"></div>
+            <div class="base blue"></div>
+            <div class="base yellow"></div>
+            <div class="home-center"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div style="color: white; font-size: 14px; font-weight: bold;">TURN: <span id="turn-txt" style="color:#00a2e8">BLUE</span></div>
+        <div id="dice-container" onclick="rollDice()">
+            <div class="dice-dot" id="dice-val">?</div>
         </div>
     </div>
 
     <script>
-        let panelOpen = false;
-        let masterColor = "none";
-        let players = ["Blue", "Red", "Pink", "Green", "Yellow"];
-        let turnIndex = 0;
-        
-        // --- Kill Logic Memory ---
-        let killDatabase = { "Blue": 0, "Red": 0, "Pink": 0, "Green": 0, "Yellow": 0 };
+        let isRolling = false;
+        let master = "none";
+        let players = ["Blue", "Red", "Green", "Yellow"];
+        let turn = 0;
 
-        function toggleSecretPanel() {
-            const panel = document.getElementById('control-panel');
-            panel.style.top = panelOpen ? "-220px" : "0px";
-            panelOpen = !panelOpen;
+        function toggleMenu() {
+            let menu = document.getElementById('master-menu');
+            menu.style.top = (menu.style.top === "0px") ? "-200px" : "0px";
         }
 
-        function setMaster(color, iconId) {
-            masterColor = color;
-            document.querySelectorAll('.icon').forEach(el => el.classList.remove('active-cheat'));
-            document.getElementById(iconId).classList.add('active-cheat');
-            // Hide panel after selection for safety
-            setTimeout(toggleSecretPanel, 400); 
+        function setMaster(color, id) {
+            master = color;
+            document.querySelectorAll('.m-icon').forEach(el => el.classList.remove('active-cheat'));
+            document.getElementById(id).classList.add('active-cheat');
+            setTimeout(toggleMenu, 300);
         }
 
-        function roll() {
-            const dice = document.getElementById('dice-box');
-            let currentPlayer = players[turnIndex];
-            let result;
+        function rollDice() {
+            if(isRolling) return;
+            isRolling = true;
+            let dice = document.getElementById('dice-container');
+            let val = document.getElementById('dice-val');
+            
+            dice.classList.add('rolling');
+            val.innerText = "";
 
-            // 1. MASTER LOGIC (The Cheat)
-            if (currentPlayer === masterColor) {
-                // તમારો વારો હોય ત્યારે 70% ચાન્સ કે 6 આવશે
-                let luck = Math.random();
-                if (luck < 0.70) {
-                    result = 6;
+            setTimeout(() => {
+                dice.classList.remove('rolling');
+                let res;
+                let curP = players[turn];
+
+                // --- CHEAT LOGIC ---
+                if(curP === master) {
+                    res = (Math.random() < 0.7) ? 6 : Math.floor(Math.random() * 6) + 1;
                 } else {
-                    result = Math.floor(Math.random() * 6) + 1;
+                    res = Math.floor(Math.random() * 6) + 1;
                 }
-            } else {
-                // 2. OPPONENT LOGIC (Safe First, Die Second)
-                result = Math.floor(Math.random() * 6) + 1;
-                
-                // અહીં તમે 'Die Second' નું લોજિક તમારી ગેમ મુજબ ઉમેરી શકો છો
-                // અત્યારે આ નોર્મલ રેન્ડમ નંબર આપશે
-            }
 
-            // Dice Display
-            dice.innerText = result;
+                val.innerText = res;
+                isRolling = false;
 
-            // Turn Change Logic
-            turnIndex = (turnIndex + 1) % players.length;
-            const nextPlayer = players[turnIndex];
-            document.getElementById('p-name').innerText = nextPlayer;
-            document.getElementById('p-name').style.color = (nextPlayer === "Pink") ? "#ff69b4" : nextPlayer.toLowerCase();
+                // વારો બદલો
+                turn = (turn + 1) % 4;
+                document.getElementById('turn-txt').innerText = players[turn];
+                document.getElementById('turn-txt').style.color = players[turn].toLowerCase();
+            }, 600);
         }
 
-        // Live Clock Update
-        function updateTime() {
-            const now = new Date();
-            let hours = now.getHours();
-            let minutes = String(now.getMinutes()).padStart(2, '0');
-            let ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12 || 12;
-            document.getElementById('live-time').innerText = hours + ":" + minutes + " " + ampm;
-        }
-        setInterval(updateTime, 1000);
-        updateTime();
-
+        // Clock Update
+        setInterval(() => {
+            let d = new Date();
+            document.getElementById('clock').innerText = d.getHours() + ":" + String(d.getMinutes()).padStart(2, '0') + " AM";
+        }, 1000);
     </script>
 </body>
 </html>
