@@ -1,139 +1,297 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Ludo King</title>
-    <style>
-        body { margin: 0; padding: 0; background: #0c4271; font-family: 'Arial', sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-
-        /* Fake Status Bar (Secret Button) */
-        .status-bar { width: 100%; height: 24px; background: #000; color: white; display: flex; justify-content: space-between; padding: 0 15px; box-sizing: border-box; font-size: 12px; line-height: 24px; z-index: 1000; cursor: default; }
-
-        /* Secret Master Menu */
-        #master-menu { position: absolute; top: -200px; left: 0; width: 100%; background: #222; border-bottom: 3px solid #f1c40f; display: grid; grid-template-columns: repeat(3, 1fr); padding: 15px; gap: 10px; transition: 0.4s; z-index: 999; }
-        .m-icon { text-align: center; color: #777; font-size: 10px; cursor: pointer; }
-        .m-icon span { display: block; font-size: 20px; margin-bottom: 5px; }
-        .active-cheat { color: #f1c40f; }
-
-        /* Game Header (Profile Area) */
-        .header { height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; background: linear-gradient(to bottom, #1e5799 0%, #2989d8 50%, #207cca 100%); border-bottom: 2px solid #f1c40f; }
-        .p-box { display: flex; align-items: center; gap: 5px; color: white; font-size: 12px; font-weight: bold; }
-        .p-img { width: 35px; height: 35px; background: #ddd; border: 2px solid gold; border-radius: 5px; }
-
-        /* Ludo Board (Image_1 Visuals) */
-        .board-container { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 10px; }
-        .board { width: 350px; height: 350px; background: white; border: 5px solid #222; display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr); box-shadow: 0 0 20px rgba(0,0,0,0.5); position: relative; }
-        .base { border: 1px solid #333; position: relative; }
-        .red { background: #ed1c24; grid-area: 1/1/7/7; }
-        .green { background: #22b14c; grid-area: 1/10/7/16; }
-        .blue { background: #00a2e8; grid-area: 10/1/16/7; }
-        .yellow { background: #fff200; grid-area: 10/10/16/16; }
-        .home-center { grid-area: 7/7/10/10; background: #fff; border: 1px solid #000; }
-
-        /* Bottom Dice Area */
-        .footer { height: 100px; background: #0c4271; display: flex; justify-content: center; align-items: center; gap: 20px; }
-        #dice-container { width: 65px; height: 65px; background: white; border-radius: 12px; border: 3px solid #ccc; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
-        .dice-dot { font-size: 40px; color: #333; font-weight: bold; }
-
-        /* Dice Animation */
-        .rolling { animation: roll 0.2s infinite; }
-        @keyframes roll { 0% { transform: rotate(0deg); } 100% { transform: rotate(90deg); } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FHW Mock Test - Jatin Solanki</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      padding: 10px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .header {
+      background: #4a6bdf;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .header h1 { font-size: 1.6rem; }
+    .timer { font-size: 1.4rem; font-weight: bold; color: #ffeb3b; margin-top: 8px; }
+    .content { padding: 20px; }
+    .question { font-size: 1.25rem; margin-bottom: 25px; line-height: 1.5; }
+    .options label {
+      display: block; padding: 15px 18px; margin: 10px 0;
+      background: #f8f9fa; border: 2px solid #e0e0e0;
+      border-radius: 10px; cursor: pointer; transition: all 0.3s;
+    }
+    .options label:hover { border-color: #4a6bdf; }
+    .options label.selected { background: #d4edff; border-color: #4a6bdf; }
+    button {
+      padding: 14px 28px; margin: 10px 5px; font-size: 1.1rem;
+      border: none; border-radius: 8px; cursor: pointer;
+    }
+    input[type="text"], input[type="date"] {
+      width: 100%; padding: 14px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 8px; font-size: 1.1rem;
+    }
+    .result { text-align: center; padding: 30px 20px; }
+    .score { font-size: 3.2rem; font-weight: bold; color: #4a6bdf; }
+  </style>
 </head>
 <body>
-
-    <div class="status-bar" onclick="toggleMenu()">
-        <span id="clock">10:50 AM</span>
-        <span>📶 🔋 95%</span>
+  <div class="container">
+    <!-- Start Screen -->
+    <div id="startScreen" class="content">
+      <div class="header">
+        <h1>FHW Mock Test</h1>
+        <p>Jatin Solanki - App Developer</p>
+      </div>
+      <h2 style="text-align:center; margin:25px 0 15px;">વિદ્યાર્થી વિગત</h2>
+      <input type="text" id="studentName" placeholder="તમારું પૂરું નામ" required>
+      <input type="date" id="studentDOB" required>
+      <button onclick="startTest()" style="width:100%; background:#4a6bdf; color:white; padding:16px; font-size:1.25rem; margin-top:15px;">ટેસ્ટ શરૂ કરો (60 મિનિટ)</button>
     </div>
 
-    <div id="master-menu">
-        <div class="m-icon" id="wifi" onclick="setMaster('Blue', 'wifi')"><span>🌐</span>Wi-Fi (Blue)</div>
-        <div class="m-icon" id="bt" onclick="setMaster('Red', 'bt')"><span>🎧</span>Bluetooth (Red)</div>
-        <div class="m-icon" id="data" onclick="setMaster('Pink', 'data')"><span>📶</span>Data (Pink)</div>
-        <div class="m-icon" id="loc" onclick="setMaster('Green', 'loc')"><span>📍</span>Location (Green)</div>
-        <div class="m-icon" id="moon" onclick="setMaster('Yellow', 'moon')"><span>🌙</span>Night (Yellow)</div>
-        <div class="m-icon" id="air" onclick="setMaster('none', 'air')"><span>✈️</span>Airplane (Normal)</div>
-    </div>
-
-    <div class="header">
-        <div class="p-box"><div class="p-img"></div><span>Player 1</span></div>
-        <div style="color: gold; font-weight: bold;">LUDO KING</div>
-        <div class="p-box"><span>Player 2</span><div class="p-img"></div></div>
-    </div>
-
-    <div class="board-container">
-        <div class="board">
-            <div class="base red"></div>
-            <div class="base green"></div>
-            <div class="base blue"></div>
-            <div class="base yellow"></div>
-            <div class="home-center"></div>
+    <!-- Quiz Screen -->
+    <div id="quizScreen" style="display:none;">
+      <div class="header">
+        <h1>FHW Mock Test</h1>
+        <p>Jatin Solanki - App Developer</p>
+        <div class="timer" id="timer">સમય: 60:00</div>
+      </div>
+      <div class="content">
+        <strong>પ્રશ્ન <span id="qNum">1</span>/100</strong>
+        <div style="height:8px; background:#eee; border-radius:10px; margin:10px 0;">
+          <div id="progress" style="height:100%; background:#4a6bdf; width:1%; border-radius:10px;"></div>
         </div>
-    </div>
-
-    <div class="footer">
-        <div style="color: white; font-size: 14px; font-weight: bold;">TURN: <span id="turn-txt" style="color:#00a2e8">BLUE</span></div>
-        <div id="dice-container" onclick="rollDice()">
-            <div class="dice-dot" id="dice-val">?</div>
+        <div id="question" class="question"></div>
+        <div id="options" class="options"></div>
+        <div style="text-align:center; margin-top:20px;">
+          <button onclick="skipQuestion()" style="background:#ff9800; color:white;">છોડીને આગળ જાઓ</button>
         </div>
+      </div>
     </div>
 
-    <script>
-        let isRolling = false;
-        let master = "none";
-        let players = ["Blue", "Red", "Green", "Yellow"];
-        let turn = 0;
+    <!-- Result Screen -->
+    <div id="resultScreen" style="display:none;" class="result">
+      <h2>તમારું પરિણામ</h2>
+      <div style="background:#f9f9f9; padding:25px; border:3px solid #4a6bdf; border-radius:12px; margin:20px auto; max-width:95%;">
+        <h3 style="color:#4a6bdf;">FHW Mock Test Marksheet</h3>
+        <p><strong>નામ:</strong> <span id="resName"></span></p>
+        <p><strong>જન્મ તારીખ:</strong> <span id="resDOB"></span></p>
+        <hr>
+        <div class="score" id="resScore"></div>
+        <p id="resPercent" style="font-size:1.7rem;"></p>
+        <p id="resMessage" style="font-size:1.4rem; margin:15px 0;"></p>
+        <p style="margin-top:30px; font-weight:bold;">સહી / Signature</p>
+        <p style="font-size:1.3rem; color:#4a6bdf;">Jatin Solanki<br>App Developer</p>
+      </div>
+      <button onclick="downloadResult()" style="background:#4a6bdf; color:white; padding:15px 35px; font-size:1.2rem;">માર્કશીટ Print / Download કરો</button><br><br>
+      <button onclick="location.reload()" style="background:#555; color:white; padding:14px 35px;">ફરીથી ટેસ્ટ આપો</button>
+    </div>
+  </div>
 
-        function toggleMenu() {
-            let menu = document.getElementById('master-menu');
-            menu.style.top = (menu.style.top === "0px") ? "-200px" : "0px";
-        }
+  <script>
+    const questions = [
+      { q: "1. સગર્ભા માતાને ધનુર (Tetanus) ની રસીનો પ્રથમ ડોઝ ક્યારે આપવો જોઈએ?", options: ["સગર્ભાવસ્થાના અંતિમ મહિનામાં","સગર્ભાવસ્થા નક્કી થાય તેટલી વહેલી તકે","સુવાવડ પછી તરત જ","ચોથા મહિનાની શરૂઆતમાં"], answer: 1 },
+      { q: "2. વિટામિન-એ (Vitamin A) નો પ્રથમ ડોઝ બાળકને કયા માસે આપવામાં આવે છે?", options: ["૬ માસે","૯ માસે","૧૨ માસે","૧૫ માસે"], answer: 1 },
+      { q: "3. મિઝલ્સ (ઓરી) ની રસી બાળકને કયા રૂટ દ્વારા આપવામાં આવે છે?", options: ["ઇન્ટ્રાડર્મલ (I.D.)","સબક્યુટેનિયસ (S.C.)","ઇન્ટ્રામસ્ક્યુલર (I.M.)","ઓરલ (Oral)"], answer: 1 },
+      { q: "4. ઓઆરએસ (ORS) ના એક પેકેટને કેટલા પાણીમાં ઓગાળવાનું હોય છે?", options: ["૫૦૦ મિલી","૧ લીટર","૨ લીટર","૨૫૦ મિલી"], answer: 1 },
+      { q: "5. સામાન્ય રીતે કેટલા અઠવાડિયા પહેલા થયેલા જન્મ પૂર્વ-પરિપક્વ (Pre-term) જન્મ ગણાય છે?", options: ["૩૭ અઠવાડિયા પહેલા","૪૦ અઠવાડિયા પહેલા","૩૨ અઠવાડિયા પહેલા","૩૫ અઠવાડિયા પહેલા"], answer: 0 },
+      { q: "6. બાળકના જન્મ સમયે સામાન્ય વજન કેટલું હોવું જોઈએ?", options: ["૧.૫ થી ૨.૦ કિગ્રા","૨.૫ થી ૩.૫ કિગ્રા","૩.૫ થી ૪.૫ કિગ્રા","૨.૦ થી ૨.૫ કિગ્રા"], answer: 1 },
+      { q: "7. સ્તનપાન જન્મ પછી કેટલી વારમાં શરૂ કરી દેવું જોઈએ?", options: ["૨ કલાક પછી","અડધા થી એક કલાકની અંદર","૨૪ કલાક પછી","બીજા દિવસે"], answer: 1 },
+      { q: "8. માતાના પ્રથમ દૂધને શું કહેવામાં આવે છે?", options: ["કોલોસ્ટ્રમ (Colostrum)","ફોર મિલ્ક","હાઇન્ડ મિલ્ક","સપ્લીમેન્ટ"], answer: 0 },
+      { q: "9. એનિમિયા તપાસવા માટે શેનું પ્રમાણ માપવામાં આવે છે?", options: ["WBC","હિમોગ્લોબિન (Hb)","પ્લેટલેટ્સ","પ્લાઝમા"], answer: 1 },
+      { q: "10. સગર્ભા માતાને ઓછામાં ઓછી કેટલી IFA ગોળીઓ આપવી જોઈએ?", options: ["૫૦","૧૦૦","૧૮૦","૬૦"], answer: 2 },
+      { q: "11. બાળકના માનસિક વિકાસ માટે કયું તત્વ મીઠામાં ભેળવવામાં આવે છે?", options: ["આયર્ન","આયોડિન","કેલ્શિયમ","ઝીંક"], answer: 1 },
+      { q: "12. કાંગારુ મધર કેર (KMC) મુખ્યત્વે કોને આપવામાં આવે છે?", options: ["વધુ વજનવાળા બાળકોને","ઓછા વજનવાળા (LBW) અને અધૂરા માસે જન્મેલા બાળકોને","ઓરી થયેલા બાળકોને","ન્યુમોનિયા વાળા બાળકોને"], answer: 1 },
+      { q: "13. ઓરી (Measles) ની રસી સાથે કયું વિટામિન આપવામાં આવે છે?", options: ["વિટામિન-સી","વિટામિન-એ","વિટામિન-ડી","વિટામિન-કે"], answer: 1 },
+      { q: "14. મલેરિયા તાવ કયા મચ્છરના કરડવાથી થાય છે?", options: ["માદા એનિફિલીસ","એડીસ ઇજીપ્તી","ક્યુલેક્સ","નર એનિફિલીસ"], answer: 0 },
+      { q: "15. ડેન્ગ્યુ તાવ ફેલાવવા માટે કયું મચ્છર જવાબદાર છે?", options: ["એનિફિલીસ","એડીસ ઇજીપ્તી","ક્યુલેક્સ","મનસોનિયા"], answer: 1 },
+      { q: "16. પંચાયતી રાજમાં ગામ કક્ષાએ આરોગ્ય સમિતિના અધ્યક્ષ કોણ હોય છે?", options: ["તલાટી","સરપંચ","FHW","આશા"], answer: 1 },
+      { q: "17. આશા વર્કરનું પૂરું નામ શું છે?", options: ["Accredited Social Health Activist","Associated Social Health Agent","Accredited Senior Health Activist","Association of Social Health Activists"], answer: 0 },
+      { q: "18. સામાન્ય વિસ્તારમાં કેટલી વસ્તીએ એક સબ-સેન્ટર હોય છે?", options: ["૩,૦૦૦","૫,૦૦૦","૧૦,૦૦૦","૨૦,૦૦૦"], answer: 1 },
+      { q: "19. આદિવાસી વિસ્તારમાં કેટલી વસ્તીએ સબ-સેન્ટર હોય છે?", options: ["૨,૦૦૦","૩,૦૦૦","૪,૦૦૦","૫,૦૦૦"], answer: 1 },
+      { q: "20. PHC કેટલી વસ્તીએ હોય છે (સામાન્ય વિસ્તાર)?", options: ["૧૦,૦૦૦","૨૦,૦૦૦","૩૦,૦૦૦","૫૦,૦૦૦"], answer: 2 },
+      { q: "21. સામાન્ય વિસ્તારમાં CHC કેટલી વસ્તીએ હોય છે?", options: ["૫૦,૦૦૦","૮૦,૦૦૦","૧,૨૦,૦૦૦","૨,૦૦,૦૦૦"], answer: 2 },
+      { q: "22. વિશ્વ આરોગ્ય દિવસ ક્યારે ઉજવાય છે?", options: ["૧ ડિસેમ્બર","૭ એપ્રિલ","૧૧ જુલાઈ","૮ માર્ચ"], answer: 1 },
+      { q: "23. વિશ્વ વસ્તી દિવસ ક્યારે ઉજવાય છે?", options: ["૫ જૂન","૧૧ જુલાઈ","૧૧ ઓગસ્ટ","૨ ઓક્ટોબર"], answer: 1 },
+      { q: "24. રાષ્ટ્રીય રસીકરણ દિવસ કયા રોગ સાથે સંકળાયેલ છે?", options: ["ક્ષય","પોલિયો","મલેરિયા","કમળો"], answer: 1 },
+      { q: "25. BCG રસી કયા રોગ સામે રક્ષણ આપે છે?", options: ["ડિપ્થેરિયા","ક્ષય","ધનુર","પોલિયો"], answer: 1 },
+      { q: "26. બાળકના જન્મ સમયે કઈ ત્રણ રસીઓ આપવામાં આવે છે?", options: ["BCG, OPV-0, Hep-B","BCG, DPT, Measles","OPV, DPT, Pentavalent","Measles, TT, Vitamin A"], answer: 0 },
+      { q: "27. પેન્ટાવેલેન્ટ રસી કેટલા રોગો સામે રક્ષણ આપે છે?", options: ["૩","૪","૫","૬"], answer: 2 },
+      { q: "28. ડાયેરિયામાં ORS સાથે કઈ દવા આપવી અનિવાર્ય છે?", options: ["કેલ્શિયમ","આયર્ન","ઝીંક","પેરાસીટામોલ"], answer: 2 },
+      { q: "29. સગર્ભા સ્ત્રીમાં BP કેટલાથી વધુ હોય તો Pre-eclampsia?", options: ["૧૨૦/૮૦","૧૪૦/૯૦","૧૧૦/૭૦","૧૦૦/૬૦"], answer: 1 },
+      { q: "30. માનવ શરીરમાં હાડકાંની કુલ સંખ્યા કેટલી છે?", options: ["૨૦૬","૩૦૬","૧૦૬","૫૦૦"], answer: 0 },
+      { q: "31. લોહી ગંઠાઈ જવામાં કયું વિટામિન મદદરૂપ છે?", options: ["વિટામિન-એ","વિટામિન-સી","વિટામિન-કે","વિટામિન-ઈ"], answer: 2 },
+      { q: "32. ILR નું તાપમાન કેટલું હોવું જોઈએ?", options: ["૦ થી ૪°C","+૨ થી +૮°C","-૧૫ થી -૨૫°C","+૧૦ થી +૨૦°C"], answer: 1 },
+      { q: "33. પોલિયો રસી ક્યાં સાચવવામાં આવે છે?", options: ["ILR ના તળિયે","ડીપ ફ્રીઝર","કબાટમાં","સામાન્ય રૂમમાં"], answer: 1 },
+      { q: "34. સગર્ભાવસ્થા દરમિયાન માતાનું વજન કેટલું વધવું જોઈએ?", options: ["૫ કિગ્રા","૧૦ થી ૧૨ કિગ્રા","૨૦ કિગ્રા","૧૫ થી ૧૮ કિગ્રા"], answer: 1 },
+      { q: "35. બાળકના વિકાસ માપવા માટે કયું કાર્ડ વપરાય છે?", options: ["રસીકરણ કાર્ડ","મમતા કાર્ડ (ગ્રોથ ચાર્ટ)","રેશન કાર્ડ","આયુષ્માન કાર્ડ"], answer: 1 },
+      { q: "36. પ્લેસેન્ટા કેટલા સમયમાં બહાર આવી જવી જોઈએ?", options: ["૫ મિનિટ","૧૫ થી ૩૦ મિનિટ","૨ કલાક","૫ કલાક"], answer: 1 },
+      { q: "37. સ્ત્રીઓ માટે કાયમી સંતતિ નિયમન પદ્ધતિ કઈ છે?", options: ["વેસેક્ટોમી","ટ્યુબેક્ટોમી","કોપર-ટી","ઓરલ પિલ્સ"], answer: 1 },
+      { q: "38. પુરુષોમાં નસબંધીને શું કહેવાય છે?", options: ["ટ્યુબેક્ટોમી","વેસેક્ટોમી","હિસ્ટેરેક્ટોમી","એપિડીડીમેક્ટોમી"], answer: 1 },
+      { q: "39. જનની સુરક્ષા યોજના (JSY) શેના માટે છે?", options: ["સરકારી સંસ્થામાં પ્રસુતિ માટે","PMJAY","સુપોષિત માતા","મિશન ઇન્દ્રધનુષ"], answer: 0 },
+      { q: "40. મમતા દિવસ ગામમાં કયા વારે યોજાય છે?", options: ["સોમવાર","મંગળવાર","બુધવાર","શનિવાર"], answer: 2 },
+      { q: "41. HBNC અંતર્ગત સંસ્થાકીય પ્રસુતિમાં કેટલી મુલાકાતો?", options: ["૫","૬","૭","૪"], answer: 1 },
+      { q: "42. ઘેર પ્રસુતિમાં HBNC અંતર્ગત કેટલી મુલાકાત?", options: ["૬","૭","૮","૫"], answer: 1 },
+      { q: "43. પાણીને જંતુમુક્ત કરવા કયો પાવડર વપરાય છે?", options: ["બ્લીચિંગ પાવડર","વોશિંગ પાવડર","બેકિંગ પાવડર","ફ્લોરાઈડ"], answer: 0 },
+      { q: "44. વિટામિન-સી ની ઉણપથી કયો રોગ થાય છે?", options: ["રતાંધળાપણું","સ્કર્વી","સુકતાન","બેરીબેરી"], answer: 1 },
+      { q: "45. રતાંધળાપણું કયા વિટામિનની ઉણપથી થાય છે?", options: ["વિટામિન-બી","વિટામિન-એ","વિટામિન-ડી","વિટામિન-ઈ"], answer: 1 },
+      { q: "46. IRS છંટકાવ મુખ્યત્વે કયા રોગ માટે થાય છે?", options: ["ટીબી","મલેરિયા","એઇડ્સ","પોલિયો"], answer: 1 },
+      { q: "47. એઇડ્સ રોગ શેના દ્વારા ફેલાય છે?", options: ["બેક્ટેરિયા","વાયરસ (HIV)","ફૂગ","પ્રજીવ"], answer: 1 },
+      { q: "48. કુટુંબ નિયોજન કાર્યક્રમ કયા વર્ષથી શરૂ થયો?", options: ["૧૯૪૭","૧૯૫૨","૧૯૬૫","૧૯૭૭"], answer: 1 },
+      { q: "49. ધાત્રી માતાને કેટલા માસ સુધી ફક્ત સ્તનપાન?", options: ["૩ માસ","૬ માસ","૯ માસ","૧ વર્ષ"], answer: 1 },
+      { q: "50. ૬ માસ પછી પૂરક આહારને શું કહેવાય?", options: ["Complementary Feeding","બ્રેસ્ટફીડિંગ","આર્ટિફિશિયલ ફીડિંગ","સપ્લીમેન્ટ"], answer: 0 },
+      { q: "51. યુરિનનું નિર્માણ ક્યાં થાય છે?", options: ["લીવર","કિડની","મૂત્રાશય","હૃદય"], answer: 1 },
+      { q: "52. બાળકના શારીરિક વિકાસ માટે સૌથી મહત્વનો ઘટક?", options: ["કાર્બોહાઇડ્રેટ","પ્રોટીન","ચરબી","વિટામિન"], answer: 1 },
+      { q: "53. કૂપોષણના બે મુખ્ય પ્રકાર?", options: ["મેરાસ્મસ અને ક્વાશિયોરકોર","સ્કર્વી અને બેરીબેરી","મલેરિયા અને ટાઈફોઈડ","એનિમિયા અને ગોઇટર"], answer: 0 },
+      { q: "54. પેશાબમાં સુગર હોવી કયા રોગનું સૂચન કરે છે?", options: ["કમળો","ડાયાબિટીસ","હાઈ BP","પથરી"], answer: 1 },
+      { q: "55. પલ્સ પોલિયો અભિયાનમાં કેટલા વર્ષ સુધીના બાળકો?", options: ["૦-૩","૦-૫","૦-૧૦","૧-૫"], answer: 1 },
+      { q: "56. આયર્નનું શોષણ વધારવા કયું વિટામિન?", options: ["વિટામિન-એ","વિટામિન-સી","વિટામિન-ડી","વિટામિન-બી૧૨"], answer: 1 },
+      { q: "57. કૂતરાના કરડવાથી કયો રોગ?", options: ["મલેરિયા","હડકવા","પ્લેગ","ટાઈફોઈડ"], answer: 1 },
+      { q: "58. હડકવા વિરોધી રસીના કેટલા ડોઝ?", options: ["૩","૪","૫","૨"], answer: 1 },
+      { q: "59. સબ-સેન્ટર પર ORS વિતરણની જવાબદારી કોની?", options: ["સીડીપીઓ","FHW/ANM","આશા","લેબ ટેક"], answer: 1 },
+      { q: "60. જન્મ-મરણ નોંધણી કેટલા દિવસમાં કરાવવી?", options: ["૭","૧૪","૨૧","૩૦"], answer: 2 },
+      { q: "61. મલેરિયાની આમૂલ સારવારમાં કઈ ગોળી?", options: ["ક્લોરોક્વિન + પ્રાઇમાક્વિન","પેરાસીટામોલ","એમોક્સિસિલિન","મેટ્રોનીડાઝોલ"], answer: 0 },
+      { q: "62. હાથીપગો રોગ કયા મચ્છરથી ફેલાય છે?", options: ["એનિફિલીસ","ક્યુલેક્સ","હાઉસ ફ્લાય","જૂ"], answer: 1 },
+      { q: "63. લોહીવાળા પાટા કઈ કલરની બેગમાં?", options: ["પીળી","લાલ","વાદળી","કાળી"], answer: 0 },
+      { q: "64. સિરીંજ, ગ્લોવ્ઝ કઈ કલરની બેગમાં?", options: ["પીળી","લાલ","કાળી","વાદળી"], answer: 1 },
+      { q: "65. TB ના નિદાન માટે સૌથી સરળ તપાસ?", options: ["એક્સ-રે","કફ તપાસ","સીટી સ્કેન","બ્લડ કલ્ચર"], answer: 1 },
+      { q: "66. TB સારવાર પદ્ધતિને શું કહેવાય?", options: ["MDT","DOTS","ART","ORT"], answer: 1 },
+      { q: "67. રક્તપિત્ત (Leprosy) ની સારવાર?", options: ["DOTS","MDT","ART","પિન્સિલિન"], answer: 1 },
+      { q: "68. એડલ્ટનો સામાન્ય શ્વસન દર?", options: ["૧૨-૧૬","૨૦-૩૦","૩૦-૪૦","૬૦-૮૦"], answer: 0 },
+      { q: "69. સગર્ભા માતાના મૂત્રમાં આલ્બ્યુમિન હોય તો?", options: ["સુગર","ટોક્સેમિયા","પિત્ત","હિમોગ્લોબિન"], answer: 1 },
+      { q: "70. Emergency Contraceptive Pill કેટલા કલાકમાં?", options: ["૨૪","૭૨","૪૮","૫ દિવસ"], answer: 1 },
+      { q: "71. Copper-T કેટલા વર્ષ માટે?", options: ["૩","૫","૧૦","૭"], answer: 2 },
+      { q: "72. RBSK અંતર્ગત કઈ ઉંમર સુધી?", options: ["૦-૫","૦-૧૮","૬-૧૪","૦-૧૨"], answer: 1 },
+      { q: "73. માસિક ચક્રમાં Ovulation કયા દિવસે?", options: ["૧લા","૧૪મા","૨૮મા","૭મા"], answer: 1 },
+      { q: "74. આયોડિનની ઉણપથી કયો રોગ?", options: ["ગોઇટર","એનિમિયા","ટાન્સિલાઇટીસ","મિક્સિડીમા"], answer: 0 },
+      { q: "75. લોહી શુદ્ધિકરણ ક્યાં થાય છે?", options: ["હૃદય","ફેફસાં","લીવર","કિડની"], answer: 1 },
+      { q: "76. હૃદય કેટલી વાર ધબકે છે?", options: ["૬૦","૭૨","૮૦","૧૦૦"], answer: 1 },
+      { q: "77. NVBDCP માં કયો રોગ સામેલ નથી?", options: ["મલેરિયા","ડેન્ગ્યુ","ચિકનગુનિયા","ક્ષય"], answer: 3 },
+      { q: "78. MCTS / RCH પોર્ટલનો મુખ્ય હેતુ?", options: ["નાણાકીય હિસાબ","સગર્ભા અને બાળકનું ટ્રેકિંગ","સ્ટાફ હાજરી","સાધનોની નોંધ"], answer: 1 },
+      { q: "79. બાળક કઈ ઉંમરે બેઠું થાય?", options: ["૩ માસ","૬-૮ માસ","૧૨ માસ","૫ માસ"], answer: 1 },
+      { q: "80. નિરોધ કઈ પદ્ધતિ છે?", options: ["હોર્મોનલ","અવરોધક (Barrier)","કાયમી","કુદરતી"], answer: 1 },
+      { q: "81. પ્રસૂતિ પછી અતિશય રક્તસ્ત્રાવને શું કહેવાય?", options: ["PPH","APH","અબોર્શન","મેનોરેજીયા"], answer: 0 },
+      { q: "82. ૨ માસથી નાના બાળકમાં શ્વસન દર ૬૦+ હોય તો?", options: ["ઝાડા","ન્યુમોનિયા","મલેરિયા","કમળો"], answer: 1 },
+      { q: "83. વિટામિન-ડી કુદરતી રીતે ક્યાંથી મળે?", options: ["સૂર્યપ્રકાશ","લીલા શાક","ખાટા ફળ","કઠોળ"], answer: 0 },
+      { q: "84. JE રસી ક્યાં આપવામાં આવે છે?", options: ["એન્ડેમિક વિસ્તારોમાં","આખા ગુજરાતમાં","ફક્ત શહેરોમાં","ક્યાંય નહીં"], answer: 0 },
+      { q: "85. પાણીજન્ય રોગ કયો?", options: ["મલેરિયા","કોલેરા / ટાઈફોઈડ","ટીબી","પ્લેગ"], answer: 1 },
+      { q: "86. ફોર્મલડીહાઈડ વાયુનો ઉપયોગ?", options: ["દર્દીને બેભાન","ઓપરેશન થિયેટર Fumigation","સફાઈ","ઈન્જેક્શન"], answer: 1 },
+      { q: "87. મેનોપોઝ કઈ ઉંમરે?", options: ["૩૦-૩૫","૪૫-૫૫","૬૦-૬૫","૨૫-૩૦"], answer: 1 },
+      { q: "88. નખ ચમચી જેવા થવાને શું કહેવાય?", options: ["Koilonychia","ક્લબિંગ","સાયનોસિસ","કમળો"], answer: 0 },
+      { q: "89. VDRL ટેસ્ટ કયા રોગ માટે?", options: ["એઇડ્સ","સિફિલિસ","મલેરિયા","ડાયાબિટીસ"], answer: 1 },
+      { q: "90. JSY યોજના હેઠળ આશા વર્કરને પ્રોત્સાહન?", options: ["PMJAY","JSY","મમતા","મિશન બાલમ સુખમ્"], answer: 1 },
+      { q: "91. BCG રસી ક્યાં આપવામાં આવે છે?", options: ["DPT","BCG","OPV","મિઝલ્સ"], answer: 1 },
+      { q: "92. ORS દ્રાવણ કેટલા કલાક સુધી વાપરી શકાય?", options: ["૬","૧૨","૨૪","૪૮"], answer: 2 },
+      { q: "93. ઇન્સ્યુલિન ક્યાં બને છે?", options: ["લીવર","પેન્ક્રિયાસ","પિત્તાશય","બરોળ"], answer: 1 },
+      { q: "94. પ્લેગ રોગ કયા દ્વારા ફેલાય છે?", options: ["ચાંચડ (Fleas)","મચ્છર","કુતરા","દૂષિત પાણી"], answer: 0 },
+      { q: "95. શાળા આરોગ્ય સપ્તાહમાં વિટામિન-એ સાથે કઈ ગોળી?", options: ["કેલ્શિયમ","આલ્બેન્ડાઝોલ","વિટામિન-સી","પેરાસીટામોલ"], answer: 1 },
+      { q: "96. એનિમિયા મુક્ત ભારતમાં કિશોરોને આયર્ન ગોળીનો કલર?", options: ["ગુલાબી","વાદળી","લાલ","પીળો"], answer: 1 },
+      { q: "97. EDD કેવી રીતે ગણાય?", options: ["LMP + ૯ મહિના","LMP + ૯ મહિના + ૭ દિવસ","LMP + ૧૦ મહિના","LMP + ૨૮૦ દિવસ"], answer: 1 },
+      { q: "98. માતાના દૂધમાં સૌથી વધુ કયું Antibody?", options: ["IgG","IgA","IgM","IgE"], answer: 1 },
+      { q: "99. જન્મ સમયે માથાનો ઘેરાવો?", options: ["૨૦-૨૫ સેમી","૩૩-૩૫ સેમી","૪૦-૪૨ સેમી","૪૫-૫૦ સેમી"], answer: 1 },
+      { q: "100. વિશ્વ એઇડ્સ દિવસ ક્યારે?", options: ["૭ એપ્રિલ","૧ મે","૧ ડિસેમ્બર","૨ ઓક્ટોબર"], answer: 2 }
+    ];
 
-        function setMaster(color, id) {
-            master = color;
-            document.querySelectorAll('.m-icon').forEach(el => el.classList.remove('active-cheat'));
-            document.getElementById(id).classList.add('active-cheat');
-            setTimeout(toggleMenu, 300);
-        }
+    let currentQuestion = 0;
+    let score = 0;
+    let timerInterval;
+    let timeLeft = 3600;
+    let studentName = "";
+    let studentDOB = "";
 
-        function rollDice() {
-            if(isRolling) return;
-            isRolling = true;
-            let dice = document.getElementById('dice-container');
-            let val = document.getElementById('dice-val');
-            
-            dice.classList.add('rolling');
-            val.innerText = "";
+    function startTest() {
+      studentName = document.getElementById("studentName").value.trim();
+      studentDOB = document.getElementById("studentDOB").value;
+      if (!studentName || !studentDOB) {
+        alert("નામ અને જન્મ તારીખ ભરવી જરૂરી છે!");
+        return;
+      }
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      startTimer();
+      loadQuestion();
+    }
 
-            setTimeout(() => {
-                dice.classList.remove('rolling');
-                let res;
-                let curP = players[turn];
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        document.getElementById("timer").textContent = `સમય: \( {min}: \){sec < 10 ? '0' : ''}${sec}`;
+        if (timeLeft <= 0) showResult();
+      }, 1000);
+    }
 
-                // --- CHEAT LOGIC ---
-                if(curP === master) {
-                    res = (Math.random() < 0.7) ? 6 : Math.floor(Math.random() * 6) + 1;
-                } else {
-                    res = Math.floor(Math.random() * 6) + 1;
-                }
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("qNum").textContent = currentQuestion + 1;
+      document.getElementById("progress").style.width = ((currentQuestion / questions.length) * 100) + "%";
+      document.getElementById("question").innerHTML = q.q;
 
-                val.innerText = res;
-                isRolling = false;
+      let html = "";
+      q.options.forEach((opt, i) => {
+        html += `<label data-index="\( {i}"><input type="radio" name="answer" value=" \){i}"> ${opt}</label>`;
+      });
+      document.getElementById("options").innerHTML = html;
 
-                // વારો બદલો
-                turn = (turn + 1) % 4;
-                document.getElementById('turn-txt').innerText = players[turn];
-                document.getElementById('turn-txt').style.color = players[turn].toLowerCase();
-            }, 600);
-        }
+      document.querySelectorAll('#options input').forEach(radio => {
+        radio.addEventListener('change', handleAnswer);
+      });
+    }
 
-        // Clock Update
-        setInterval(() => {
-            let d = new Date();
-            document.getElementById('clock').innerText = d.getHours() + ":" + String(d.getMinutes()).padStart(2, '0') + " AM";
-        }, 1000);
-    </script>
+    function handleAnswer(e) {
+      const selected = parseInt(e.target.value);
+      if (selected === questions[currentQuestion].answer) score++;
+
+      document.querySelectorAll('#options label').forEach(label => {
+        label.style.pointerEvents = 'none';
+        if (parseInt(label.dataset.index) === selected) label.classList.add('selected');
+      });
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) loadQuestion();
+        else showResult();
+      }, 800);
+    }
+
+    function skipQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) loadQuestion();
+      else showResult();
+    }
+
+    function showResult() {
+      clearInterval(timerInterval);
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("resultScreen").style.display = "block";
+
+      const perc = Math.round((score / questions.length) * 100);
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resDOB").textContent = studentDOB;
+      document.getElementById("resScore").innerHTML = `${score} / 100`;
+      document.getElementById("resPercent").innerHTML = `${perc}%`;
+      let msg = perc >= 80 ? "🎉 ઉત્તમ પરિણામ!" : perc >= 60 ? "👍 સારું પરિણામ" : "📚 વધુ મહેનત કરો";
+      document.getElementById("resMessage").innerHTML = msg;
+    }
+
+    function downloadResult() {
+      window.print();
+    }
+  </script>
 </body>
 </html>
